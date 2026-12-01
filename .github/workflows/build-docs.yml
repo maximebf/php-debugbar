@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         env:
           COMPOSER_ROOT_VERSION: dev-master
-        run: composer update --prefer-dist --no-progress
+        run: composer update --prefer-dist --no-progress --no-interaction --no-suggest
 
       - name: Run Tests for Docs
         run: vendor/bin/phpunit --filter=testDocs

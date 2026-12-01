@@ -1,4 +1,4 @@
-name: Fix Code Style
+name: Fix Code Style & Minify JS Assets
 
 on:
   push:
@@ -6,12 +6,17 @@ on:
       - master
     paths:
       - '**.php'
+      - 'resources/**'
+
+concurrency:
+  group: update-branch-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  cs-fix:
+  cs-fix-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -26,19 +31,40 @@ jobs:
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: 8.2
+        php-version: 8.4
         coverage: none
         tools: composer:v2
 
-    - name: Install dependencies
+    - name: Install Composer Dependencies
       env:
         COMPOSER_ROOT_VERSION: dev-master
-      run: composer update --prefer-dist --no-progress
+      run: composer update --prefer-dist --no-progress --no-interaction --no-suggest
 
     - name: Fix Code Style
       run: vendor/bin/php-cs-fixer fix -v --diff
 
-    - name: Commit changes
+    - name: Commit PHP changes
       uses: stefanzweifel/git-auto-commit-action@v7
       with:
         commit_message: Fix CS
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+        cache: 'npm'
+
+    - name: Install NPM Dependencies
+      run: npm ci
+
+    - name: Fix Code Style
+      run: npm run lint:fix
+
+    - name: Build Assets
+      run: npm run build
+
+    - name: Commit JS changes
+      uses: stefanzweifel/git-auto-commit-action@v7
+      continue-on-error: true
+      with:
+        commit_message: Update Assets

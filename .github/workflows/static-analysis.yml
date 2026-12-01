@@ -31,7 +31,7 @@ jobs:
     - name: Install dependencies
       env:
         COMPOSER_ROOT_VERSION: dev-master
-      run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+      run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress --no-suggest
 
     - name: Analyse with PHPStan
       run: vendor/bin/phpstan --no-progress --error-format=github
