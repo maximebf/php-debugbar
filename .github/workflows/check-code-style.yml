@@ -30,7 +30,7 @@ jobs:
     - name: Install dependencies
       env:
         COMPOSER_ROOT_VERSION: dev-master
-      run: composer update --prefer-dist --no-progress
+      run: composer update --prefer-dist --no-progress --no-interaction
 
     - name: Fix Code Style
       run: vendor/bin/php-cs-fixer check -v --diff
