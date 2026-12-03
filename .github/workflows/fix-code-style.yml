@@ -38,7 +38,7 @@ jobs:
     - name: Install Composer Dependencies
       env:
         COMPOSER_ROOT_VERSION: dev-master
-      run: composer update --prefer-dist --no-progress --no-interaction --no-suggest
+      run: composer update --prefer-dist --no-progress --no-interaction
 
     - name: Fix Code Style
       run: vendor/bin/php-cs-fixer fix -v --diff

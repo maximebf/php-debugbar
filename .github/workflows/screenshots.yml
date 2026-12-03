@@ -37,7 +37,7 @@ jobs:
         env:
           COMPOSER_ROOT_VERSION: dev-master
         run: |
-          composer update --prefer-dist --no-progress --no-interaction --no-suggest
+          composer update --prefer-dist --no-progress --no-interaction
 
       - name: Execute Unit Tests
         uses: nick-fields/retry@v3

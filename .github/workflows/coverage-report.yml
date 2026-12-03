@@ -30,7 +30,7 @@ jobs:
         env:
           COMPOSER_ROOT_VERSION: dev-master
         run: |
-          composer update --prefer-dist --no-progress --no-interaction --no-suggest --with-all-dependencies
+          composer update --prefer-dist --no-progress --no-interaction --with-all-dependencies
 
       - name: Check Code Coverage
         uses: nick-fields/retry@v3
